@@ -1,0 +1,61 @@
+(* =====================================================================
+   Minor-B  -  EBNF grammar (phase 1)           Notation: ISO-style EBNF
+     { x } = zero or more     [ x ] = optional     ( a | b ) = choice
+     'text' = terminal (a token's lexeme)          UPPER = token class from the lexer
+   Every rule below is implemented by ONE function of the same name in
+   src/parser.cpp (recursive descent).  The grammar has NO left recursion:
+   all left-associative operator chains use iteration  { OP operand }.
+   ===================================================================== *)
+
+program        = { global_decl } , EOF ;
+
+global_decl    = IDENT , ':' , ( function_rest | var_rest ) ;
+
+function_rest  = 'function' , ret_type , '(' , [ param_list ] , ')' ,
+                 ( '=' , block          (* definition *)
+                 | ';' ) ;              (* prototype  *)
+
+param_list     = param , { ',' , param } ;
+param          = IDENT , ':' , type_spec ;
+
+var_rest       = type_spec , [ '=' , initializer ] , ';' ;
+
+ret_type       = type_spec | 'void' ;
+type_spec      = 'integer' | 'boolean' | 'char' | 'string'
+               | 'array' , '[' , [ expr ] , ']' , type_spec ;   (* "array [] T" only for parameters *)
+
+initializer    = expr | '{' , [ expr , { ',' , expr } ] , '}' ;
+
+(* ---------------- statements (only inside function bodies) ------------- *)
+block          = '{' , { statement } , '}' ;
+
+statement      = block
+               | if_stmt | for_stmt | return_stmt | print_stmt
+               | local_decl
+               | expr , ';' ;
+
+local_decl     = IDENT , ':' , var_rest ;             (* nested functions are rejected *)
+if_stmt        = 'if' , '(' , expr , ')' , statement , [ 'else' , statement ] ;
+for_stmt       = 'for' , '(' , [ expr ] , ';' , [ expr ] , ';' , [ expr ] , ')' , statement ;
+return_stmt    = 'return' , [ expr ] , ';' ;
+print_stmt     = 'print' , expr , { ',' , expr } , ';' ;
+
+(* ---------------- expressions: lowest -> highest precedence ------------ *)
+expr           = assignment ;
+assignment     = logical_or , [ '=' , assignment ] ;               (* right assoc. *)
+logical_or     = logical_and , { '||' , logical_and } ;
+logical_and    = comparison  , { '&&' , comparison } ;
+comparison     = additive , { ( '<' | '<=' | '>' | '>=' | '==' | '!=' ) , additive } ;
+additive       = multiplicative , { ( '+' | '-' ) , multiplicative } ;
+multiplicative = power , { ( '*' | '/' | '%' ) , power } ;
+power          = unary , [ '^' , power ] ;                         (* right assoc. *)
+unary          = ( '-' | '!' ) , unary | postfix ;
+postfix        = primary , { '[' , expr , ']'
+                           | '(' , [ expr , { ',' , expr } ] , ')'   (* callee must be an IDENT *)
+                           | '++' | '--' } ;
+primary        = INT | CHAR | STRING | 'true' | 'false' | IDENT | '(' , expr , ')' ;
+
+(* Static restrictions checked by the parser (not by the grammar):
+   - the left side of '=' must be IDENT or an indexed element
+   - 'void' is only legal as a return type
+   - '{ ... }' initialisers are only legal in declarations *)
