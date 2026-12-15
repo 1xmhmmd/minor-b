@@ -1,0 +1,18 @@
+scope global
+  variable x : integer  (declared 2:1) initialized unused
+  function g : g(a: integer) -> integer  (declared 5:1) defined unused
+  function h : h() -> void  (declared 10:1) defined unused
+  function early : early() -> integer  (declared 13:1) defined unused
+  function late : late() -> integer  (declared 16:1) defined used  refs: 14:12
+  variable later : integer  (declared 17:1) initialized used  refs: 14:21
+  function main : main(p: integer, p: integer) -> integer  (declared 19:1) defined unused
+  scope function 'g' [6:1 - 8:1]
+    parameter a : char  (declared 6:23) initialized unused
+  scope function 'h' [10:1 - 10:33]
+  scope function 'h' [11:1 - 11:33]
+  scope function 'early' [13:1 - 15:1]
+  scope function 'late' [16:1 - 16:41]
+  scope function 'main' [19:1 - 29:1]
+    parameter p : integer  (declared 19:26) initialized unused
+    variable y : integer  (declared 20:5) initialized used  refs: 23:11 24:5 25:11 27:5
+    variable z : integer  (declared 21:5) uninitialized unused

@@ -1,0 +1,17 @@
+scope global
+  variable count : integer  (declared 2:1) initialized used  refs: 28:18
+  variable limit : integer  (declared 3:1) initialized used  refs: 20:21
+  function even : even(n: integer) -> boolean  (declared 5:1) defined used  refs: 9:12
+  function odd : odd(n: integer) -> boolean  (declared 7:1) defined used  refs: 14:12 28:25
+  function main : main() -> integer  (declared 17:1) defined unused
+  scope function 'odd' [7:1 - 10:1]
+    parameter n : integer  (declared 7:25) initialized used  refs: 8:9 9:17
+  scope function 'even' [12:1 - 15:1]
+    parameter n : integer  (declared 12:26) initialized used  refs: 13:9 14:16
+  scope function 'main' [17:1 - 30:1]
+    variable total : integer  (declared 18:5) initialized used  refs: 22:9 22:17 28:11
+    variable i : integer  (declared 19:5) initialized used  refs: 20:10 20:17 20:28 21:26
+    scope block [20:33 - 27:5]
+      variable count : integer  (declared 21:9) initialized used  refs: 22:25
+      scope block [23:9 - 26:9]
+        variable total : integer  (declared 24:13) initialized used  refs: 25:19

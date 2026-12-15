@@ -27,7 +27,7 @@ Program(loc=1:1)
           size: IntLiteral(value=3, loc=16:17)
           elem: TypeSpec(name=integer, loc=16:19)
       stmts[4]: ExprStmt(loc=17:5)
-        expr: CallExpr(callee='f', loc=17:5)
+        expr: CallExpr(callee='f', loc=17:5) : <error>
           args[0]: IntLiteral(value=1, loc=17:7)
       stmts[5]: ReturnStmt(loc=18:5)
         value: IntLiteral(value=0, loc=18:12)

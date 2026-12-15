@@ -1,0 +1,13 @@
+tests/semantic/name_errors.b:2:1: info [semantic]: variable 'x' is declared but never read
+tests/semantic/name_errors.b:3:1: error [semantic]: duplicate declaration of 'x' (previously declared at line 2, column 1)
+tests/semantic/name_errors.b:6:1: error [semantic]: conflicting declaration of 'g': 'function integer (char)' does not match the earlier 'function integer (integer)' at line 5, column 1
+tests/semantic/name_errors.b:11:1: error [semantic]: redefinition of function 'h' (first defined at line 10, column 1)
+tests/semantic/name_errors.b:14:12: error [semantic]: function 'late' is called before it is declared at line 16, column 1 (add a prototype above this point)
+tests/semantic/name_errors.b:14:21: error [semantic]: 'later' is used before its declaration at line 17, column 1
+tests/semantic/name_errors.b:19:38: error [semantic]: duplicate parameter 'p'
+tests/semantic/name_errors.b:21:5: info [semantic]: variable 'z' is declared but never read
+tests/semantic/name_errors.b:22:5: error [semantic]: duplicate declaration of 'p' in the same scope (previously declared at line 19, column 26)
+tests/semantic/name_errors.b:23:11: warning [semantic]: 'y' is used before it is initialized
+tests/semantic/name_errors.b:25:15: error [semantic]: undefined symbol 'w'
+tests/semantic/name_errors.b:26:5: error [semantic]: undefined function 'undefinedFn'
+tests/semantic/name_errors.b:27:5: error [semantic]: 'y' is a variable, not a function

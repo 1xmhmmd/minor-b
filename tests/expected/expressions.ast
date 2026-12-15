@@ -88,10 +88,10 @@ Program(loc=1:1)
             value: Identifier(name='c', loc=12:13)
       stmts[11]: VarDecl(name='x', loc=13:5)
         type: TypeSpec(name=integer, loc=13:8)
-        init: CallExpr(callee='f', loc=13:18)
-          args[0]: CallExpr(callee='g', loc=13:20)
+        init: CallExpr(callee='f', loc=13:18) : <error>
+          args[0]: CallExpr(callee='g', loc=13:20) : <error>
             args[0]: IntLiteral(value=1, loc=13:22)
-          args[1]: CallExpr(callee='h', loc=13:26)
+          args[1]: CallExpr(callee='h', loc=13:26) : <error>
           args[2]: IndexExpr(loc=13:31)
             base: Identifier(name='arr', loc=13:31)
             index: IntLiteral(value=0, loc=13:35)

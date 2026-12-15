@@ -22,21 +22,21 @@ ul.diag{color:#ff8888;font-family:monospace;font-size:13px}
 <body>
 <h1>tests/valid/declarations.b</h1>
 <pre class="code"><span class="cmt">// every kind of declaration from the language reference</span>
-<span class="var">x</span>: <span class="ty">integer</span>;
-<span class="var">y</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">123</span>;
-<span class="var">b</span>: <span class="ty">boolean</span> <span class="op">=</span> <span class="lit">false</span>;
-<span class="var">c</span>: <span class="ty">char</span> <span class="op">=</span> <span class="str">'q'</span>;
-<span class="var">s</span>: <span class="ty">string</span> <span class="op">=</span> <span class="str">&quot;hello world\n&quot;</span>;
-<span class="var">a</span>: <span class="ty">array</span> [<span class="lit">5</span>] <span class="ty">integer</span>;
-<span class="var">a2</span>: <span class="ty">array</span> [<span class="lit">5</span>] <span class="ty">integer</span> <span class="op">=</span> {<span class="lit">1</span>, <span class="lit">2</span>, <span class="lit">3</span>, <span class="lit">4</span>, <span class="lit">5</span>};
-<span class="var">flags</span>: <span class="ty">array</span> [<span class="lit">2</span>] <span class="ty">boolean</span> <span class="op">=</span> {<span class="lit">true</span>, <span class="lit">false</span>};
+<span class="var" title="variable 'x' is declared but never read">x</span>: <span class="ty">integer</span>;
+<span class="var" title="variable 'y' is declared but never read">y</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">123</span>;
+<span class="var" title="variable 'b' is declared but never read">b</span>: <span class="ty">boolean</span> <span class="op">=</span> <span class="lit">false</span>;
+<span class="var" title="variable 'c' is declared but never read">c</span>: <span class="ty">char</span> <span class="op">=</span> <span class="str">'q'</span>;
+<span class="var" title="variable 's' is declared but never read">s</span>: <span class="ty">string</span> <span class="op">=</span> <span class="str">&quot;hello world\n&quot;</span>;
+<span class="var" title="variable 'a' is declared but never read">a</span>: <span class="ty">array</span> [<span class="lit">5</span>] <span class="ty">integer</span>;
+<span class="var" title="variable 'a2' is declared but never read">a2</span>: <span class="ty">array</span> [<span class="lit">5</span>] <span class="ty">integer</span> <span class="op">=</span> {<span class="lit">1</span>, <span class="lit">2</span>, <span class="lit">3</span>, <span class="lit">4</span>, <span class="lit">5</span>};
+<span class="var" title="variable 'flags' is declared but never read">flags</span>: <span class="ty">array</span> [<span class="lit">2</span>] <span class="ty">boolean</span> <span class="op">=</span> {<span class="lit">true</span>, <span class="lit">false</span>};
 
 <span class="fn">writechar</span>: <span class="kw">function</span> <span class="ty">void</span> ( <span class="var">c</span>: <span class="ty">char</span> );
 <span class="fn">puts</span>: <span class="kw">function</span> <span class="ty">void</span> ( <span class="var">s</span>: <span class="ty">string</span> );
-<span class="fn">square</span>: <span class="kw">function</span> <span class="ty">integer</span> ( <span class="var">x</span>: <span class="ty">integer</span> ) <span class="op">=</span> {
+<span class="fn">square</span>: <span class="kw">function</span> <span class="ty">integer</span> ( <span class="var" title="'x' shadows the variable declared at line 2, column 1">x</span>: <span class="ty">integer</span> ) <span class="op">=</span> {
     <span class="kw">return</span> <span class="var">x</span><span class="op">^</span><span class="lit">2</span>;
 }
-<span class="fn">printarray</span>: <span class="kw">function</span> <span class="ty">void</span> ( <span class="var">a</span>: <span class="ty">array</span> [] <span class="ty">integer</span>, <span class="var">size</span>: <span class="ty">integer</span> ) <span class="op">=</span> {
+<span class="fn">printarray</span>: <span class="kw">function</span> <span class="ty">void</span> ( <span class="var" title="'a' shadows the variable declared at line 7, column 1">a</span>: <span class="ty">array</span> [] <span class="ty">integer</span>, <span class="var">size</span>: <span class="ty">integer</span> ) <span class="op">=</span> {
     <span class="var">i</span>: <span class="ty">integer</span>;
     <span class="kw">for</span> (<span class="var">i</span> <span class="op">=</span> <span class="lit">0</span>; <span class="var">i</span> <span class="op">&lt;</span> <span class="var">size</span>; <span class="var">i</span><span class="op">++</span>) {
         <span class="kw">print</span> <span class="var">a</span>[<span class="var">i</span>], <span class="str">&quot;\n&quot;</span>;
@@ -47,5 +47,18 @@ ul.diag{color:#ff8888;font-family:monospace;font-size:13px}
     <span class="kw">return</span> <span class="lit">0</span>;
 }
 </pre>
+<h1>Diagnostics</h1>
+<ul class="diag">
+<li><b>tests/valid/declarations.b:2:1</b> [semantic] variable 'x' is declared but never read</li>
+<li><b>tests/valid/declarations.b:3:1</b> [semantic] variable 'y' is declared but never read</li>
+<li><b>tests/valid/declarations.b:4:1</b> [semantic] variable 'b' is declared but never read</li>
+<li><b>tests/valid/declarations.b:5:1</b> [semantic] variable 'c' is declared but never read</li>
+<li><b>tests/valid/declarations.b:6:1</b> [semantic] variable 's' is declared but never read</li>
+<li><b>tests/valid/declarations.b:7:1</b> [semantic] variable 'a' is declared but never read</li>
+<li><b>tests/valid/declarations.b:8:1</b> [semantic] variable 'a2' is declared but never read</li>
+<li><b>tests/valid/declarations.b:9:1</b> [semantic] variable 'flags' is declared but never read</li>
+<li><b>tests/valid/declarations.b:13:28</b> [semantic] 'x' shadows the variable declared at line 2, column 1</li>
+<li><b>tests/valid/declarations.b:16:29</b> [semantic] 'a' shadows the variable declared at line 7, column 1</li>
+</ul>
 </body>
 </html>

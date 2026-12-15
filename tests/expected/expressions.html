@@ -25,17 +25,26 @@ ul.diag{color:#ff8888;font-family:monospace;font-size:13px}
     <span class="var">a</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">1</span> <span class="op">+</span> <span class="lit">2</span> <span class="op">*</span> <span class="lit">3</span> <span class="op">-</span> <span class="lit">4</span> <span class="op">/</span> <span class="lit">2</span> <span class="op">%</span> <span class="lit">3</span>;
     <span class="var">b</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="op">-</span><span class="var">a</span> <span class="op">^</span> <span class="lit">2</span>;
     <span class="var">c</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">2</span> <span class="op">^</span> <span class="lit">3</span> <span class="op">^</span> <span class="lit">2</span>;
-    <span class="var">d</span>: <span class="ty">boolean</span> <span class="op">=</span> <span class="op">!</span>(<span class="var">a</span> <span class="op">&lt;</span> <span class="var">b</span>) <span class="op">&amp;&amp;</span> (<span class="var">b</span> <span class="op">&gt;=</span> <span class="var">c</span> <span class="op">||</span> <span class="var">c</span> <span class="op">!=</span> <span class="lit">0</span>) <span class="op">&amp;&amp;</span> <span class="var">a</span> <span class="op">==</span> <span class="var">b</span>;
-    <span class="var">e</span>: <span class="ty">boolean</span> <span class="op">=</span> <span class="var">a</span> <span class="op">&lt;=</span> <span class="var">b</span>;
+    <span class="var" title="variable 'd' is declared but never read">d</span>: <span class="ty">boolean</span> <span class="op">=</span> <span class="op">!</span>(<span class="var">a</span> <span class="op">&lt;</span> <span class="var">b</span>) <span class="op">&amp;&amp;</span> (<span class="var">b</span> <span class="op">&gt;=</span> <span class="var">c</span> <span class="op">||</span> <span class="var">c</span> <span class="op">!=</span> <span class="lit">0</span>) <span class="op">&amp;&amp;</span> <span class="var">a</span> <span class="op">==</span> <span class="var">b</span>;
+    <span class="var" title="variable 'e' is declared but never read">e</span>: <span class="ty">boolean</span> <span class="op">=</span> <span class="var">a</span> <span class="op">&lt;=</span> <span class="var">b</span>;
     <span class="var">arr</span>: <span class="ty">array</span> [<span class="lit">3</span>] <span class="ty">integer</span> <span class="op">=</span> {<span class="lit">1</span>, <span class="lit">2</span>, <span class="lit">3</span>};
     <span class="var">i</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">0</span>;
     <span class="var">i</span><span class="op">++</span>;
     <span class="var">i</span><span class="op">--</span>;
     <span class="var">arr</span>[<span class="var">i</span>] <span class="op">=</span> <span class="var">arr</span>[<span class="var">i</span> <span class="op">+</span> <span class="lit">1</span>] <span class="op">=</span> <span class="lit">7</span>;
     <span class="var">a</span> <span class="op">=</span> <span class="var">b</span> <span class="op">=</span> <span class="var">c</span>;
-    <span class="var">x</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="fn">f</span>(<span class="fn">g</span>(<span class="lit">1</span>), <span class="fn">h</span>(), <span class="var">arr</span>[<span class="lit">0</span>]);
+    <span class="var" title="variable 'x' is declared but never read">x</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="err" title="undefined function 'f'">f</span>(<span class="err" title="undefined function 'g'">g</span>(<span class="lit">1</span>), <span class="err" title="undefined function 'h'">h</span>(), <span class="var">arr</span>[<span class="lit">0</span>]);
     <span class="kw">return</span> <span class="op">-</span>(<span class="var">a</span> <span class="op">+</span> <span class="var">b</span>) <span class="op">*</span> <span class="lit">2</span>;
 }
 </pre>
+<h1>Diagnostics</h1>
+<ul class="diag">
+<li><b>tests/valid/expressions.b:5:5</b> [semantic] variable 'd' is declared but never read</li>
+<li><b>tests/valid/expressions.b:6:5</b> [semantic] variable 'e' is declared but never read</li>
+<li><b>tests/valid/expressions.b:13:5</b> [semantic] variable 'x' is declared but never read</li>
+<li><b>tests/valid/expressions.b:13:18</b> [semantic] undefined function 'f'</li>
+<li><b>tests/valid/expressions.b:13:20</b> [semantic] undefined function 'g'</li>
+<li><b>tests/valid/expressions.b:13:26</b> [semantic] undefined function 'h'</li>
+</ul>
 </body>
 </html>

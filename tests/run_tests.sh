@@ -13,7 +13,8 @@ check() {  # check <name> <actual-file> <expected-file>
 tmp=$(mktemp)
 for f in tests/valid/*.b; do
   b=$(basename "$f" .b)
-  $BIN --check "$f" > "$tmp"
+  # phase-1 "valid" files must be free of LEXICAL and SYNTAX errors (semantic findings are allowed)
+  $BIN --check "$f" | grep -E "\[(lexical|syntax)\]" > "$tmp"
   if [ -s "$tmp" ]; then echo "FAIL: $b should be error-free:"; cat "$tmp"; fail=$((fail+1)); fi
   $BIN --tokens "$f" > "$tmp" 2>/dev/null; check "$b.tokens" "$tmp" "tests/expected/$b.tokens"
   $BIN --ast "$f" > "$tmp" 2>/dev/null;    check "$b.ast"    "$tmp" "tests/expected/$b.ast"
@@ -26,6 +27,12 @@ for f in tests/invalid/*.b; do
   check "$b.diag" "$tmp" "tests/expected/$b.diag"
   $BIN --ast "$f" > "$tmp" 2>/dev/null;   check "$b.ast" "$tmp" "tests/expected/$b.ast"
   $BIN --ansi "$f" > "$tmp" 2>/dev/null;  check "$b.ansi" "$tmp" "tests/expected/$b.ansi"
+done
+# phase 2: semantic analysis - diagnostics and symbol table of every program
+for f in tests/semantic/*.b; do
+  b=$(basename "$f" .b)
+  $BIN --check "$f" > "$tmp";   check "$b.diag"    "$tmp" "tests/expected/$b.diag"
+  $BIN --symbols "$f" > "$tmp" 2>/dev/null; check "$b.symbols" "$tmp" "tests/expected/$b.symbols"
 done
 rm -f "$tmp"
 [ "$UPDATE" = 1 ] && { echo "golden files updated"; exit 0; }

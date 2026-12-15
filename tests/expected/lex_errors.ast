@@ -12,6 +12,6 @@ Program(loc=1:1)
   decls[4]: ErrorNode(loc=3:16)
   decls[5]: VarDecl(name='w', loc=4:1)
     type: TypeSpec(name=boolean, loc=4:4)
-    init: Identifier(name='a', loc=4:14)
+    init: Identifier(name='a', loc=4:14) : <error>
   decls[6]: ErrorNode(loc=4:16)
   decls[7]: ErrorNode(loc=5:1)

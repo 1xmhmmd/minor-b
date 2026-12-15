@@ -23,14 +23,25 @@ ul.diag{color:#ff8888;font-family:monospace;font-size:13px}
 <h1>tests/valid/literals_comments.b</h1>
 <pre class="code"><span class="cmt">/* block comment
    spanning several lines */</span>
-<span class="var">s1</span>: <span class="ty">string</span> <span class="op">=</span> <span class="str">&quot;tab\there \&quot;quoted\&quot; back\\slash \0 end&quot;</span>;
-<span class="var">c1</span>: <span class="ty">char</span> <span class="op">=</span> <span class="str">'\n'</span>;
-<span class="var">c2</span>: <span class="ty">char</span> <span class="op">=</span> <span class="str">'\''</span>;
-<span class="var">c3</span>: <span class="ty">char</span> <span class="op">=</span> <span class="str">'\0'</span>;
-<span class="var">big</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">9223372036854775807</span>;
-<span class="var">Fog123</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">0</span>; <span class="cmt">// trailing comment</span>
-<span class="var">_underscore</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">007</span>;
-<span class="var">returned</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">1</span>; <span class="cmt">// IDENT, not the keyword 'return'</span>
+<span class="var" title="variable 's1' is declared but never read">s1</span>: <span class="ty">string</span> <span class="op">=</span> <span class="str">&quot;tab\there \&quot;quoted\&quot; back\\slash \0 end&quot;</span>;
+<span class="var" title="variable 'c1' is declared but never read">c1</span>: <span class="ty">char</span> <span class="op">=</span> <span class="str">'\n'</span>;
+<span class="var" title="variable 'c2' is declared but never read">c2</span>: <span class="ty">char</span> <span class="op">=</span> <span class="str">'\''</span>;
+<span class="var" title="variable 'c3' is declared but never read">c3</span>: <span class="ty">char</span> <span class="op">=</span> <span class="str">'\0'</span>;
+<span class="var" title="variable 'big' is declared but never read">big</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">9223372036854775807</span>;
+<span class="var" title="variable 'Fog123' is declared but never read">Fog123</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">0</span>; <span class="cmt">// trailing comment</span>
+<span class="var" title="variable '_underscore' is declared but never read">_underscore</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">007</span>;
+<span class="var" title="variable 'returned' is declared but never read">returned</span>: <span class="ty">integer</span> <span class="op">=</span> <span class="lit">1</span>; <span class="cmt">// IDENT, not the keyword 'return'</span>
 </pre>
+<h1>Diagnostics</h1>
+<ul class="diag">
+<li><b>tests/valid/literals_comments.b:3:1</b> [semantic] variable 's1' is declared but never read</li>
+<li><b>tests/valid/literals_comments.b:4:1</b> [semantic] variable 'c1' is declared but never read</li>
+<li><b>tests/valid/literals_comments.b:5:1</b> [semantic] variable 'c2' is declared but never read</li>
+<li><b>tests/valid/literals_comments.b:6:1</b> [semantic] variable 'c3' is declared but never read</li>
+<li><b>tests/valid/literals_comments.b:7:1</b> [semantic] variable 'big' is declared but never read</li>
+<li><b>tests/valid/literals_comments.b:8:1</b> [semantic] variable 'Fog123' is declared but never read</li>
+<li><b>tests/valid/literals_comments.b:9:1</b> [semantic] variable '_underscore' is declared but never read</li>
+<li><b>tests/valid/literals_comments.b:10:1</b> [semantic] variable 'returned' is declared but never read</li>
+</ul>
 </body>
 </html>

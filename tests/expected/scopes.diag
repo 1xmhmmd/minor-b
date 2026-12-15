@@ -1,0 +1,2 @@
+tests/semantic/scopes.b:21:9: warning [semantic]: 'count' shadows the variable declared at line 2, column 1
+tests/semantic/scopes.b:24:13: warning [semantic]: 'total' shadows the variable declared at line 18, column 5
