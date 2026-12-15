@@ -49,7 +49,9 @@ void Parser::reportAt(size_t tokIdx, const std::string& msg) {
   if ((long)tokIdx == lastErr_) return;  // avoid cascades on the same token
   if (nearInvalid(tokIdx)) { lastErr_ = (long)tokIdx; return; }
   lastErr_ = (long)tokIdx;
-  diags_.push_back(Diagnostic{"syntax", msg, all_[tokIdx].loc, (long)tokIdx});
+  Diagnostic d{"syntax", msg, all_[tokIdx].loc, (long)tokIdx};
+  d.length = all_[tokIdx].length ? all_[tokIdx].length : 1;
+  diags_.push_back(d);
 }
 
 void Parser::fail(const std::string& msg) {
@@ -235,6 +237,7 @@ std::unique_ptr<BlockStmt> Parser::parseBlock() {
     }
     if (p_ == start && !isDelim("}") && !atEnd()) advance();  // guarantee progress
   }
+  blk->endLoc = cur().loc;  // the '}' (or EOF if it is missing): end of the block's scope
   expectDelimSoft("}", "to close the block");
   return blk;
 }

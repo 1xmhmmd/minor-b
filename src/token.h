@@ -43,9 +43,22 @@ struct Token {
   size_t index = 0;      // position in the full token vector
 };
 
+enum class Severity { Error, Warning, Info };
+
+inline const char* severityName(Severity s) {
+  switch (s) {
+    case Severity::Error:   return "error";
+    case Severity::Warning: return "warning";
+    case Severity::Info:    return "info";
+  }
+  return "?";
+}
+
 struct Diagnostic {
-  std::string phase;     // "lexical" or "syntax"
+  std::string phase;     // "lexical", "syntax" or "semantic"
   std::string message;
   SrcLoc loc;
   long tokIdx = -1;      // offending token (index into full token vector)
+  Severity severity = Severity::Error;
+  size_t length = 1;     // number of characters of the faulty region (for underlining)
 };

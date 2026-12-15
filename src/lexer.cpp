@@ -48,7 +48,9 @@ size_t Lexer::emit(TokType t) {
 }
 
 void Lexer::error(size_t idx, const std::string& msg) {
-  diags_.push_back(Diagnostic{"lexical", msg, tokens_[idx].loc, (long)idx});
+  Diagnostic d{"lexical", msg, tokens_[idx].loc, (long)idx};
+  d.length = tokens_[idx].length ? tokens_[idx].length : 1;
+  diags_.push_back(d);
 }
 
 void Lexer::skipWhitespace() {

@@ -4,12 +4,15 @@
 // that the semantic analyser (phase 2) will fill in.
 #pragma once
 #include <memory>
-#include <optional>
 #include <ostream>
 #include <string>
 #include <utility>
 #include <vector>
 #include "token.h"
+#include "types.h"
+
+struct Symbol;  // defined in symbol_table.h (phase 2)
+struct Scope;
 
 enum class NodeKind {
   Program, VarDecl, FuncDecl, Param, TypeSpec,
@@ -26,7 +29,7 @@ using Children = std::vector<std::pair<std::string, const Node*>>;
 struct Node {
   NodeKind kind;
   SrcLoc loc;                        // line:col of the node's first token
-  std::optional<std::string> type;   // type annotation; empty (null) until semantic analysis
+  TypePtr type;                      // computed type; null until semantic analysis (phase 2)
   Node(NodeKind k, SrcLoc l) : kind(k), loc(l) {}
   virtual ~Node() = default;
   virtual std::string label() const = 0;            // one-line description for dumps
@@ -34,7 +37,7 @@ struct Node {
  protected:
   std::string fmt(const std::string& name, const std::string& attrs = "") const {
     return name + "(" + attrs + (attrs.empty() ? "" : ", ") + "loc=" + loc.pos() + ")" +
-           (type ? " : " + *type : "");
+           (type ? " : " + type->str() : "");
   }
 };
 
@@ -83,6 +86,7 @@ struct StringLiteral : Node {
 };
 struct Identifier : Node {
   std::string name; size_t tok = 0;
+  Symbol* sym = nullptr;            // declaration this name refers to (set by the resolver)
   explicit Identifier(SrcLoc l) : Node(NodeKind::Identifier, l) {}
   std::string label() const override { return fmt("Identifier", "name='" + name + "'"); }
 };
@@ -112,6 +116,7 @@ struct AssignExpr : Node {
 };
 struct CallExpr : Node {
   std::string callee; size_t calleeTok = 0; std::vector<NodePtr> args;
+  Symbol* sym = nullptr;            // called function (set by the resolver)
   explicit CallExpr(SrcLoc l) : Node(NodeKind::CallExpr, l) {}
   std::string label() const override { return fmt("CallExpr", "callee='" + callee + "'"); }
   void children(Children& c) const override { addAll(c, "args", args); }
@@ -166,6 +171,8 @@ struct ForStmt : Node {
 };
 struct BlockStmt : Node {
   std::vector<NodePtr> stmts;
+  SrcLoc endLoc;                    // location of the closing '}' (or where parsing stopped)
+  Scope* scope = nullptr;           // scope opened by this block (set by the resolver)
   explicit BlockStmt(SrcLoc l) : Node(NodeKind::BlockStmt, l) {}
   std::string label() const override { return fmt("BlockStmt"); }
   void children(Children& c) const override { addAll(c, "stmts", stmts); }
@@ -173,12 +180,14 @@ struct BlockStmt : Node {
 struct VarDecl : Node {
   std::string name; size_t nameTok = 0;
   std::unique_ptr<TypeSpec> declType; NodePtr init;  // init may be null
+  Symbol* sym = nullptr;            // symbol created for this declaration
   explicit VarDecl(SrcLoc l) : Node(NodeKind::VarDecl, l) {}
   std::string label() const override { return fmt("VarDecl", "name='" + name + "'"); }
   void children(Children& c) const override { addChild(c, "type", declType); addChild(c, "init", init); }
 };
 struct Param : Node {
   std::string name; size_t nameTok = 0; std::unique_ptr<TypeSpec> paramType;
+  Symbol* sym = nullptr;
   explicit Param(SrcLoc l) : Node(NodeKind::Param, l) {}
   std::string label() const override { return fmt("Param", "name='" + name + "'"); }
   void children(Children& c) const override { addChild(c, "type", paramType); }
@@ -187,6 +196,8 @@ struct FuncDecl : Node {
   std::string name; size_t nameTok = 0;
   std::unique_ptr<TypeSpec> retType; std::vector<std::unique_ptr<Param>> params;
   std::unique_ptr<BlockStmt> body;  // null => prototype only
+  Symbol* sym = nullptr;            // the function's symbol (shared by prototype + definition)
+  Scope* scope = nullptr;           // parameter scope (encloses the body's block scope)
   explicit FuncDecl(SrcLoc l) : Node(NodeKind::FuncDecl, l) {}
   std::string label() const override {
     return fmt(body ? "FuncDecl" : "FuncPrototype", "name='" + name + "'");
