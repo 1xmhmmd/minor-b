@@ -200,7 +200,7 @@ void Lexer::lexOperatorOrDelimiter() {
   if (std::string_view("()[]{},;:").find((char)c) != std::string_view::npos) {
     advance(); emit(TokType::Delimiter); return;
   }
-  // Unknown character: emit INVALID, report, skip it, keep scanning.
+  // unknown character: emit INVALID, report, skip it, keep scanning.
   advance();
   while (isContinuation(peek())) advance();  // whole UTF-8 sequence = 1 token
   size_t idx = emit(TokType::Invalid);
