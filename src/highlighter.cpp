@@ -27,7 +27,8 @@ Highlighter::Highlighter(const std::string& src, const std::vector<Token>& token
   if (ast) walk(ast);
   // 3) diagnostics
   for (const Diagnostic& d : diags_)
-    if (d.tokIdx >= 0 && toks_[d.tokIdx].type != TokType::Eof) roles_[d.tokIdx] = Role::Error;
+    if (d.severity == Severity::Error && d.tokIdx >= 0 && toks_[d.tokIdx].type != TokType::Eof)
+      roles_[d.tokIdx] = Role::Error;
 }
 
 void Highlighter::walk(const Node* n) {
