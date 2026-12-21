@@ -4,101 +4,101 @@ Program(loc=1:1)
     body: BlockStmt(loc=1:29)
       stmts[0]: VarDecl(name='a', loc=2:5)
         type: TypeSpec(name=integer, loc=2:8)
-        init: BinaryExpr(op='-', loc=2:18)
-          left: BinaryExpr(op='+', loc=2:18)
-            left: IntLiteral(value=1, loc=2:18)
-            right: BinaryExpr(op='*', loc=2:22)
-              left: IntLiteral(value=2, loc=2:22)
-              right: IntLiteral(value=3, loc=2:26)
-          right: BinaryExpr(op='%', loc=2:30)
-            left: BinaryExpr(op='/', loc=2:30)
-              left: IntLiteral(value=4, loc=2:30)
-              right: IntLiteral(value=2, loc=2:34)
-            right: IntLiteral(value=3, loc=2:38)
+        init: BinaryExpr(op='-', loc=2:18) : integer
+          left: BinaryExpr(op='+', loc=2:18) : integer
+            left: IntLiteral(value=1, loc=2:18) : integer
+            right: BinaryExpr(op='*', loc=2:22) : integer
+              left: IntLiteral(value=2, loc=2:22) : integer
+              right: IntLiteral(value=3, loc=2:26) : integer
+          right: BinaryExpr(op='%', loc=2:30) : integer
+            left: BinaryExpr(op='/', loc=2:30) : integer
+              left: IntLiteral(value=4, loc=2:30) : integer
+              right: IntLiteral(value=2, loc=2:34) : integer
+            right: IntLiteral(value=3, loc=2:38) : integer
       stmts[1]: VarDecl(name='b', loc=3:5)
         type: TypeSpec(name=integer, loc=3:8)
-        init: BinaryExpr(op='^', loc=3:18)
-          left: UnaryExpr(op='-', loc=3:18)
-            operand: Identifier(name='a', loc=3:19)
-          right: IntLiteral(value=2, loc=3:23)
+        init: BinaryExpr(op='^', loc=3:18) : integer
+          left: UnaryExpr(op='-', loc=3:18) : integer
+            operand: Identifier(name='a', loc=3:19) : integer
+          right: IntLiteral(value=2, loc=3:23) : integer
       stmts[2]: VarDecl(name='c', loc=4:5)
         type: TypeSpec(name=integer, loc=4:8)
-        init: BinaryExpr(op='^', loc=4:18)
-          left: IntLiteral(value=2, loc=4:18)
-          right: BinaryExpr(op='^', loc=4:22)
-            left: IntLiteral(value=3, loc=4:22)
-            right: IntLiteral(value=2, loc=4:26)
+        init: BinaryExpr(op='^', loc=4:18) : integer
+          left: IntLiteral(value=2, loc=4:18) : integer
+          right: BinaryExpr(op='^', loc=4:22) : integer
+            left: IntLiteral(value=3, loc=4:22) : integer
+            right: IntLiteral(value=2, loc=4:26) : integer
       stmts[3]: VarDecl(name='d', loc=5:5)
         type: TypeSpec(name=boolean, loc=5:8)
-        init: BinaryExpr(op='&&', loc=5:18)
-          left: BinaryExpr(op='&&', loc=5:18)
-            left: UnaryExpr(op='!', loc=5:18)
-              operand: BinaryExpr(op='<', loc=5:20)
-                left: Identifier(name='a', loc=5:20)
-                right: Identifier(name='b', loc=5:24)
-            right: BinaryExpr(op='||', loc=5:31)
-              left: BinaryExpr(op='>=', loc=5:31)
-                left: Identifier(name='b', loc=5:31)
-                right: Identifier(name='c', loc=5:36)
-              right: BinaryExpr(op='!=', loc=5:41)
-                left: Identifier(name='c', loc=5:41)
-                right: IntLiteral(value=0, loc=5:46)
-          right: BinaryExpr(op='==', loc=5:52)
-            left: Identifier(name='a', loc=5:52)
-            right: Identifier(name='b', loc=5:57)
+        init: BinaryExpr(op='&&', loc=5:18) : boolean
+          left: BinaryExpr(op='&&', loc=5:18) : boolean
+            left: UnaryExpr(op='!', loc=5:18) : boolean
+              operand: BinaryExpr(op='<', loc=5:20) : boolean
+                left: Identifier(name='a', loc=5:20) : integer
+                right: Identifier(name='b', loc=5:24) : integer
+            right: BinaryExpr(op='||', loc=5:31) : boolean
+              left: BinaryExpr(op='>=', loc=5:31) : boolean
+                left: Identifier(name='b', loc=5:31) : integer
+                right: Identifier(name='c', loc=5:36) : integer
+              right: BinaryExpr(op='!=', loc=5:41) : boolean
+                left: Identifier(name='c', loc=5:41) : integer
+                right: IntLiteral(value=0, loc=5:46) : integer
+          right: BinaryExpr(op='==', loc=5:52) : boolean
+            left: Identifier(name='a', loc=5:52) : integer
+            right: Identifier(name='b', loc=5:57) : integer
       stmts[4]: VarDecl(name='e', loc=6:5)
         type: TypeSpec(name=boolean, loc=6:8)
-        init: BinaryExpr(op='<=', loc=6:18)
-          left: Identifier(name='a', loc=6:18)
-          right: Identifier(name='b', loc=6:23)
+        init: BinaryExpr(op='<=', loc=6:18) : boolean
+          left: Identifier(name='a', loc=6:18) : integer
+          right: Identifier(name='b', loc=6:23) : integer
       stmts[5]: VarDecl(name='arr', loc=7:5)
         type: TypeSpec(name=array, loc=7:10)
-          size: IntLiteral(value=3, loc=7:17)
+          size: IntLiteral(value=3, loc=7:17) : integer
           elem: TypeSpec(name=integer, loc=7:20)
-        init: ArrayInit(loc=7:30)
-          elems[0]: IntLiteral(value=1, loc=7:31)
-          elems[1]: IntLiteral(value=2, loc=7:34)
-          elems[2]: IntLiteral(value=3, loc=7:37)
+        init: ArrayInit(loc=7:30) : array [3] integer
+          elems[0]: IntLiteral(value=1, loc=7:31) : integer
+          elems[1]: IntLiteral(value=2, loc=7:34) : integer
+          elems[2]: IntLiteral(value=3, loc=7:37) : integer
       stmts[6]: VarDecl(name='i', loc=8:5)
         type: TypeSpec(name=integer, loc=8:8)
-        init: IntLiteral(value=0, loc=8:18)
+        init: IntLiteral(value=0, loc=8:18) : integer
       stmts[7]: ExprStmt(loc=9:5)
-        expr: PostfixExpr(op='++', loc=9:5)
-          operand: Identifier(name='i', loc=9:5)
+        expr: PostfixExpr(op='++', loc=9:5) : integer
+          operand: Identifier(name='i', loc=9:5) : integer
       stmts[8]: ExprStmt(loc=10:5)
-        expr: PostfixExpr(op='--', loc=10:5)
-          operand: Identifier(name='i', loc=10:5)
+        expr: PostfixExpr(op='--', loc=10:5) : integer
+          operand: Identifier(name='i', loc=10:5) : integer
       stmts[9]: ExprStmt(loc=11:5)
-        expr: AssignExpr(loc=11:5)
-          target: IndexExpr(loc=11:5)
-            base: Identifier(name='arr', loc=11:5)
-            index: Identifier(name='i', loc=11:9)
-          value: AssignExpr(loc=11:14)
-            target: IndexExpr(loc=11:14)
-              base: Identifier(name='arr', loc=11:14)
-              index: BinaryExpr(op='+', loc=11:18)
-                left: Identifier(name='i', loc=11:18)
-                right: IntLiteral(value=1, loc=11:22)
-            value: IntLiteral(value=7, loc=11:27)
+        expr: AssignExpr(loc=11:5) : integer
+          target: IndexExpr(loc=11:5) : integer
+            base: Identifier(name='arr', loc=11:5) : array [3] integer
+            index: Identifier(name='i', loc=11:9) : integer
+          value: AssignExpr(loc=11:14) : integer
+            target: IndexExpr(loc=11:14) : integer
+              base: Identifier(name='arr', loc=11:14) : array [3] integer
+              index: BinaryExpr(op='+', loc=11:18) : integer
+                left: Identifier(name='i', loc=11:18) : integer
+                right: IntLiteral(value=1, loc=11:22) : integer
+            value: IntLiteral(value=7, loc=11:27) : integer
       stmts[10]: ExprStmt(loc=12:5)
-        expr: AssignExpr(loc=12:5)
-          target: Identifier(name='a', loc=12:5)
-          value: AssignExpr(loc=12:9)
-            target: Identifier(name='b', loc=12:9)
-            value: Identifier(name='c', loc=12:13)
+        expr: AssignExpr(loc=12:5) : integer
+          target: Identifier(name='a', loc=12:5) : integer
+          value: AssignExpr(loc=12:9) : integer
+            target: Identifier(name='b', loc=12:9) : integer
+            value: Identifier(name='c', loc=12:13) : integer
       stmts[11]: VarDecl(name='x', loc=13:5)
         type: TypeSpec(name=integer, loc=13:8)
         init: CallExpr(callee='f', loc=13:18) : <error>
           args[0]: CallExpr(callee='g', loc=13:20) : <error>
-            args[0]: IntLiteral(value=1, loc=13:22)
+            args[0]: IntLiteral(value=1, loc=13:22) : integer
           args[1]: CallExpr(callee='h', loc=13:26) : <error>
-          args[2]: IndexExpr(loc=13:31)
-            base: Identifier(name='arr', loc=13:31)
-            index: IntLiteral(value=0, loc=13:35)
+          args[2]: IndexExpr(loc=13:31) : integer
+            base: Identifier(name='arr', loc=13:31) : array [3] integer
+            index: IntLiteral(value=0, loc=13:35) : integer
       stmts[12]: ReturnStmt(loc=14:5)
-        value: BinaryExpr(op='*', loc=14:12)
-          left: UnaryExpr(op='-', loc=14:12)
-            operand: BinaryExpr(op='+', loc=14:14)
-              left: Identifier(name='a', loc=14:14)
-              right: Identifier(name='b', loc=14:18)
-          right: IntLiteral(value=2, loc=14:23)
+        value: BinaryExpr(op='*', loc=14:12) : integer
+          left: UnaryExpr(op='-', loc=14:12) : integer
+            operand: BinaryExpr(op='+', loc=14:14) : integer
+              left: Identifier(name='a', loc=14:14) : integer
+              right: Identifier(name='b', loc=14:18) : integer
+          right: IntLiteral(value=2, loc=14:23) : integer

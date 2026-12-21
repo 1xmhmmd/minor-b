@@ -1,0 +1,12 @@
+scope global
+  function choose : choose(n: integer, flag: boolean) -> integer  (declared 1:1) defined used  refs: 13:5 21:9
+  function main : main() -> integer  (declared 6:1) defined unused
+  scope function 'choose' [1:1 - 4:1]
+    parameter n : integer  (declared 1:27) initialized used  refs: 2:9
+    parameter flag : boolean  (declared 1:39) initialized used  refs: 3:12
+  scope function 'main' [6:1 - 23:1]
+    variable x : integer  (declared 7:5) initialized used  refs: 12:5 14:5 16:9 16:18 18:5 19:5 20:5 21:5
+    variable ok : boolean  (declared 8:5) initialized unused  refs: 15:5
+    variable data : array [2] integer  (declared 9:5) initialized used  refs: 19:9
+    variable bad : integer  (declared 10:5) initialized unused
+    variable tooBig : integer  (declared 11:5) initialized unused

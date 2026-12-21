@@ -1,0 +1,23 @@
+tests/semantic/type_errors.b:2:9: error [semantic]: if condition must have type 'boolean', got 'integer'
+tests/semantic/type_errors.b:3:12: error [semantic]: return value has type 'boolean', expected 'integer'
+tests/semantic/type_errors.b:7:18: error [semantic]: initializer has type 'boolean', but variable 'x' has type 'integer'
+tests/semantic/type_errors.b:8:5: info [semantic]: variable 'ok' is declared but never read
+tests/semantic/type_errors.b:8:19: error [semantic]: initializer has type 'integer', but variable 'ok' has type 'boolean'
+tests/semantic/type_errors.b:9:35: error [semantic]: array element has type 'boolean', expected 'integer'
+tests/semantic/type_errors.b:10:5: info [semantic]: variable 'bad' is declared but never read
+tests/semantic/type_errors.b:10:20: error [semantic]: array initializer requires a variable declared with an array type
+tests/semantic/type_errors.b:11:5: info [semantic]: variable 'tooBig' is declared but never read
+tests/semantic/type_errors.b:11:23: error [semantic]: positive integer literal does not fit in signed 64 bits
+tests/semantic/type_errors.b:12:9: error [semantic]: cannot assign value of type 'string' to target of type 'integer'
+tests/semantic/type_errors.b:13:5: error [semantic]: cannot assign to function 'choose'
+tests/semantic/type_errors.b:14:9: error [semantic]: operator '+' requires integer operands, got 'boolean' and 'integer'
+tests/semantic/type_errors.b:15:10: error [semantic]: operator '!' requires an operand of type 'boolean', got 'integer'
+tests/semantic/type_errors.b:16:9: error [semantic]: if condition must have type 'boolean', got 'integer'
+tests/semantic/type_errors.b:17:12: error [semantic]: for condition must have type 'boolean', got 'integer'
+tests/semantic/type_errors.b:18:9: error [semantic]: operator '<' requires integer operands, got 'char' and 'char'
+tests/semantic/type_errors.b:19:14: error [semantic]: array index must have type 'integer', got 'boolean'
+tests/semantic/type_errors.b:20:9: error [semantic]: indexing requires an array, got 'string'
+tests/semantic/type_errors.b:21:9: error [semantic]: function 'choose' expects 2 argument(s), got 3
+tests/semantic/type_errors.b:21:16: error [semantic]: argument 1 of 'choose' has type 'boolean', expected 'integer'
+tests/semantic/type_errors.b:21:22: error [semantic]: argument 2 of 'choose' has type 'integer', expected 'boolean'
+tests/semantic/type_errors.b:22:12: error [semantic]: return value has type 'boolean', expected 'integer'

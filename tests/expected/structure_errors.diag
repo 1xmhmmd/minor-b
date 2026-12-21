@@ -4,11 +4,12 @@ tests/invalid/structure_errors.b:8:4: error [syntax]: 'void' is only allowed as 
 tests/invalid/structure_errors.b:9:1: error [syntax]: expected a declaration of the form 'name : type', got '='
 tests/invalid/structure_errors.b:10:1: error [syntax]: expected a declaration of the form 'name : type', got '}'
 tests/invalid/structure_errors.b:11:1: info [semantic]: variable 'k' is declared but never read
-tests/invalid/structure_errors.b:12:1: error [syntax]: expected a declaration of the form 'name : type', got '5'
-tests/invalid/structure_errors.b:14:7: error [syntax]: invalid assignment target (expected a variable or array element)
-tests/invalid/structure_errors.b:15:5: error [syntax]: expected an expression, got 'else'
-tests/invalid/structure_errors.b:16:5: info [semantic]: variable 'arr' is declared but never read
-tests/invalid/structure_errors.b:16:19: error [syntax]: expected ']' after the array size, got 'integer'
-tests/invalid/structure_errors.b:17:5: error [semantic]: undefined function 'f'
-tests/invalid/structure_errors.b:17:8: error [syntax]: expected ')' after the call arguments, got ';'
-tests/invalid/structure_errors.b:19:1: error [syntax]: expected '}' to close the block, got end of file
+tests/invalid/structure_errors.b:12:17: error [syntax]: 'array []' is only allowed in parameter types
+tests/invalid/structure_errors.b:13:1: error [syntax]: expected a declaration of the form 'name : type', got '5'
+tests/invalid/structure_errors.b:15:7: error [syntax]: invalid assignment target (expected a variable or array element)
+tests/invalid/structure_errors.b:16:5: error [syntax]: expected an expression, got 'else'
+tests/invalid/structure_errors.b:17:5: info [semantic]: variable 'arr' is declared but never read
+tests/invalid/structure_errors.b:17:19: error [syntax]: expected ']' after the array size, got 'integer'
+tests/invalid/structure_errors.b:18:5: error [semantic]: undefined function 'f'
+tests/invalid/structure_errors.b:18:8: error [syntax]: expected ')' after the call arguments, got ';'
+tests/invalid/structure_errors.b:20:1: error [syntax]: expected '}' to close the block, got end of file

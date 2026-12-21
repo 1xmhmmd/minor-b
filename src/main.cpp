@@ -9,6 +9,7 @@
 #include "parser.h"
 #include "resolver.h"
 #include "symbol_table.h"
+#include "type_checker.h"
 
 static void usage() {
   std::cerr << "Usage: minorb [mode] [-o out] <file.b>\n"
@@ -18,7 +19,7 @@ static void usage() {
                "  --ast      print the abstract syntax tree\n"
                "  --check    print diagnostics only (to stdout)\n"
                "  --symbols  print the symbol table (scopes, symbols, references)\n"
-               "Exit status: 0 = no errors, 1 = lexical/syntax errors, 2 = usage / I/O error\n";
+               "Exit status: 0 = no errors, 1 = lexical/syntax/semantic errors, 2 = usage / I/O error\n";
 }
 
 int main(int argc, char** argv) {
@@ -39,7 +40,7 @@ int main(int argc, char** argv) {
   const std::string src = ss.str();
   const std::string file = inPath;
 
-  // Pipeline: source -> Lexer -> tokens -> Parser -> AST -> Highlighter
+  // Pipeline: source -> Lexer -> Parser -> Resolver -> TypeChecker -> output
   Lexer lexer(src, &file);
   std::vector<Token> tokens = lexer.tokenize();
   Parser parser(tokens);
@@ -50,10 +51,13 @@ int main(int argc, char** argv) {
   SymbolTable symbols;
   Resolver resolver(symbols);
   resolver.run(ast.get());
+  TypeChecker typeChecker(tokens);
+  typeChecker.run(ast.get());
 
   std::vector<Diagnostic> diags = lexer.diagnostics();
   diags.insert(diags.end(), parser.diagnostics().begin(), parser.diagnostics().end());
   diags.insert(diags.end(), resolver.diagnostics().begin(), resolver.diagnostics().end());
+  diags.insert(diags.end(), typeChecker.diagnostics().begin(), typeChecker.diagnostics().end());
   std::stable_sort(diags.begin(), diags.end(), [](const Diagnostic& a, const Diagnostic& b) {
     return a.loc.line != b.loc.line ? a.loc.line < b.loc.line : a.loc.col < b.loc.col;
   });

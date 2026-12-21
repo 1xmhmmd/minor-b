@@ -1,0 +1,92 @@
+Program(loc=1:1)
+  decls[0]: FuncDecl(name='choose', loc=1:1)
+    returns: TypeSpec(name=integer, loc=1:18)
+    params[0]: Param(name='n', loc=1:27)
+      type: TypeSpec(name=integer, loc=1:30)
+    params[1]: Param(name='flag', loc=1:39)
+      type: TypeSpec(name=boolean, loc=1:45)
+    body: BlockStmt(loc=1:56)
+      stmts[0]: IfStmt(loc=2:5)
+        cond: Identifier(name='n', loc=2:9) : integer
+        then: ReturnStmt(loc=2:12)
+          value: IntLiteral(value=1, loc=2:19) : integer
+      stmts[1]: ReturnStmt(loc=3:5)
+        value: Identifier(name='flag', loc=3:12) : boolean
+  decls[1]: FuncDecl(name='main', loc=6:1)
+    returns: TypeSpec(name=integer, loc=6:16)
+    body: BlockStmt(loc=6:29)
+      stmts[0]: VarDecl(name='x', loc=7:5)
+        type: TypeSpec(name=integer, loc=7:8)
+        init: BoolLiteral(value=true, loc=7:18) : boolean
+      stmts[1]: VarDecl(name='ok', loc=8:5)
+        type: TypeSpec(name=boolean, loc=8:9)
+        init: IntLiteral(value=5, loc=8:19) : integer
+      stmts[2]: VarDecl(name='data', loc=9:5)
+        type: TypeSpec(name=array, loc=9:11)
+          size: IntLiteral(value=2, loc=9:18) : integer
+          elem: TypeSpec(name=integer, loc=9:21)
+        init: ArrayInit(loc=9:31) : <error>
+          elems[0]: IntLiteral(value=1, loc=9:32) : integer
+          elems[1]: BoolLiteral(value=false, loc=9:35) : boolean
+      stmts[3]: VarDecl(name='bad', loc=10:5)
+        type: TypeSpec(name=integer, loc=10:10)
+        init: ArrayInit(loc=10:20) : <error>
+          elems[0]: IntLiteral(value=1, loc=10:21) : integer
+          elems[1]: IntLiteral(value=2, loc=10:24) : integer
+      stmts[4]: VarDecl(name='tooBig', loc=11:5)
+        type: TypeSpec(name=integer, loc=11:13)
+        init: IntLiteral(value=9223372036854775808, loc=11:23) : <error>
+      stmts[5]: ExprStmt(loc=12:5)
+        expr: AssignExpr(loc=12:5) : <error>
+          target: Identifier(name='x', loc=12:5) : integer
+          value: StringLiteral(value="text", loc=12:9) : string
+      stmts[6]: ExprStmt(loc=13:5)
+        expr: AssignExpr(loc=13:5) : <error>
+          target: Identifier(name='choose', loc=13:5) : function integer (integer, boolean)
+          value: IntLiteral(value=1, loc=13:14) : integer
+      stmts[7]: ExprStmt(loc=14:5)
+        expr: AssignExpr(loc=14:5) : <error>
+          target: Identifier(name='x', loc=14:5) : integer
+          value: BinaryExpr(op='+', loc=14:9) : <error>
+            left: BoolLiteral(value=true, loc=14:9) : boolean
+            right: IntLiteral(value=1, loc=14:16) : integer
+      stmts[8]: ExprStmt(loc=15:5)
+        expr: AssignExpr(loc=15:5) : <error>
+          target: Identifier(name='ok', loc=15:5) : boolean
+          value: UnaryExpr(op='!', loc=15:10) : <error>
+            operand: IntLiteral(value=1, loc=15:11) : integer
+      stmts[9]: IfStmt(loc=16:5)
+        cond: Identifier(name='x', loc=16:9) : integer
+        then: PrintStmt(loc=16:12)
+          args[0]: Identifier(name='x', loc=16:18) : integer
+      stmts[10]: ForStmt(loc=17:5)
+        cond: IntLiteral(value=3, loc=17:12) : integer
+        body: PrintStmt(loc=17:17)
+          args[0]: StringLiteral(value="loop", loc=17:23) : string
+      stmts[11]: ExprStmt(loc=18:5)
+        expr: AssignExpr(loc=18:5) : <error>
+          target: Identifier(name='x', loc=18:5) : integer
+          value: BinaryExpr(op='<', loc=18:9) : <error>
+            left: CharLiteral(value='a', loc=18:9) : char
+            right: CharLiteral(value='b', loc=18:15) : char
+      stmts[12]: ExprStmt(loc=19:5)
+        expr: AssignExpr(loc=19:5) : <error>
+          target: Identifier(name='x', loc=19:5) : integer
+          value: IndexExpr(loc=19:9) : <error>
+            base: Identifier(name='data', loc=19:9) : array [2] integer
+            index: BoolLiteral(value=true, loc=19:14) : boolean
+      stmts[13]: ExprStmt(loc=20:5)
+        expr: AssignExpr(loc=20:5) : <error>
+          target: Identifier(name='x', loc=20:5) : integer
+          value: IndexExpr(loc=20:9) : <error>
+            base: StringLiteral(value="text", loc=20:9) : string
+            index: IntLiteral(value=0, loc=20:16) : integer
+      stmts[14]: ExprStmt(loc=21:5)
+        expr: AssignExpr(loc=21:5) : integer
+          target: Identifier(name='x', loc=21:5) : integer
+          value: CallExpr(callee='choose', loc=21:9) : integer
+            args[0]: BoolLiteral(value=true, loc=21:16) : boolean
+            args[1]: IntLiteral(value=1, loc=21:22) : integer
+            args[2]: IntLiteral(value=3, loc=21:25) : integer
+      stmts[15]: ReturnStmt(loc=22:5)
+        value: BoolLiteral(value=false, loc=22:12) : boolean

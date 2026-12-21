@@ -33,8 +33,12 @@ ul.diag{color:#ff8888;font-family:monospace;font-size:13px}
     }
     <span class="kw">for</span> (;;) { <span class="kw">return</span> <span class="lit">1</span>; }
     <span class="kw">if</span> (<span class="lit">true</span>) <span class="kw">if</span> (<span class="lit">false</span>) <span class="kw">print</span> <span class="str">&quot;a&quot;</span>; <span class="kw">else</span> <span class="kw">print</span> <span class="str">&quot;dangling else binds to inner if&quot;</span>;
-    <span class="kw">return</span>;
+    <span class="err" title="non-void function must return a value of type 'integer'">return</span>;
 }
 </pre>
+<h1>Diagnostics</h1>
+<ul class="diag">
+<li><b>tests/valid/control_flow.b:13:5</b> [semantic] non-void function must return a value of type 'integer'</li>
+</ul>
 </body>
 </html>

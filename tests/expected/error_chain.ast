@@ -1,0 +1,11 @@
+Program(loc=1:1)
+  decls[0]: FuncDecl(name='main', loc=1:1)
+    returns: TypeSpec(name=integer, loc=1:16)
+    body: BlockStmt(loc=1:29)
+      stmts[0]: VarDecl(name='result', loc=2:5)
+        type: TypeSpec(name=integer, loc=2:13)
+        init: BinaryExpr(op='+', loc=2:23) : <error>
+          left: Identifier(name='missing', loc=2:23) : <error>
+          right: BoolLiteral(value=true, loc=2:33) : boolean
+      stmts[1]: ReturnStmt(loc=3:5)
+        value: Identifier(name='result', loc=3:12) : integer

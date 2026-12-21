@@ -1,3 +1,4 @@
 build/
 minorb
+minorb.exe
 *.o

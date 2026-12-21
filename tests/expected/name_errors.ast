@@ -1,0 +1,73 @@
+Program(loc=2:1)
+  decls[0]: VarDecl(name='x', loc=2:1)
+    type: TypeSpec(name=integer, loc=2:4)
+    init: IntLiteral(value=1, loc=2:14) : integer
+  decls[1]: VarDecl(name='x', loc=3:1)
+    type: TypeSpec(name=boolean, loc=3:4)
+    init: BoolLiteral(value=true, loc=3:14) : boolean
+  decls[2]: FuncPrototype(name='g', loc=5:1)
+    returns: TypeSpec(name=integer, loc=5:13)
+    params[0]: Param(name='a', loc=5:23)
+      type: TypeSpec(name=integer, loc=5:26)
+  decls[3]: FuncDecl(name='g', loc=6:1)
+    returns: TypeSpec(name=integer, loc=6:13)
+    params[0]: Param(name='a', loc=6:23)
+      type: TypeSpec(name=char, loc=6:26)
+    body: BlockStmt(loc=6:35)
+      stmts[0]: ReturnStmt(loc=7:5)
+        value: IntLiteral(value=0, loc=7:12) : integer
+  decls[4]: FuncDecl(name='h', loc=10:1)
+    returns: TypeSpec(name=void, loc=10:13)
+    body: BlockStmt(loc=10:23)
+      stmts[0]: ReturnStmt(loc=10:25)
+  decls[5]: FuncDecl(name='h', loc=11:1)
+    returns: TypeSpec(name=void, loc=11:13)
+    body: BlockStmt(loc=11:23)
+      stmts[0]: ReturnStmt(loc=11:25)
+  decls[6]: FuncDecl(name='early', loc=13:1)
+    returns: TypeSpec(name=integer, loc=13:17)
+    body: BlockStmt(loc=13:30)
+      stmts[0]: ReturnStmt(loc=14:5)
+        value: BinaryExpr(op='+', loc=14:12) : integer
+          left: CallExpr(callee='late', loc=14:12) : integer
+          right: Identifier(name='later', loc=14:21) : integer
+  decls[7]: FuncDecl(name='late', loc=16:1)
+    returns: TypeSpec(name=integer, loc=16:16)
+    body: BlockStmt(loc=16:29)
+      stmts[0]: ReturnStmt(loc=16:31)
+        value: IntLiteral(value=1, loc=16:38) : integer
+  decls[8]: VarDecl(name='later', loc=17:1)
+    type: TypeSpec(name=integer, loc=17:8)
+    init: IntLiteral(value=2, loc=17:18) : integer
+  decls[9]: FuncDecl(name='main', loc=19:1)
+    returns: TypeSpec(name=integer, loc=19:16)
+    params[0]: Param(name='p', loc=19:26)
+      type: TypeSpec(name=integer, loc=19:29)
+    params[1]: Param(name='p', loc=19:38)
+      type: TypeSpec(name=integer, loc=19:41)
+    body: BlockStmt(loc=19:53)
+      stmts[0]: VarDecl(name='y', loc=20:5)
+        type: TypeSpec(name=integer, loc=20:8)
+      stmts[1]: VarDecl(name='z', loc=21:5)
+        type: TypeSpec(name=integer, loc=21:8)
+      stmts[2]: VarDecl(name='p', loc=22:5)
+        type: TypeSpec(name=integer, loc=22:8)
+        init: IntLiteral(value=3, loc=22:18) : integer
+      stmts[3]: PrintStmt(loc=23:5)
+        args[0]: Identifier(name='y', loc=23:11) : integer
+      stmts[4]: ExprStmt(loc=24:5)
+        expr: AssignExpr(loc=24:5) : integer
+          target: Identifier(name='y', loc=24:5) : integer
+          value: IntLiteral(value=5, loc=24:9) : integer
+      stmts[5]: PrintStmt(loc=25:5)
+        args[0]: BinaryExpr(op='+', loc=25:11) : <error>
+          left: Identifier(name='y', loc=25:11) : integer
+          right: Identifier(name='w', loc=25:15) : <error>
+      stmts[6]: ExprStmt(loc=26:5)
+        expr: CallExpr(callee='undefinedFn', loc=26:5) : <error>
+          args[0]: IntLiteral(value=1, loc=26:17) : integer
+      stmts[7]: ExprStmt(loc=27:5)
+        expr: CallExpr(callee='y', loc=27:5) : <error>
+          args[0]: IntLiteral(value=2, loc=27:7) : integer
+      stmts[8]: ReturnStmt(loc=28:5)
+        value: IntLiteral(value=0, loc=28:12) : integer
