@@ -1,0 +1,1 @@
+tests/semantic/error_chain.b:2:23: error [semantic]: undefined symbol 'missing'

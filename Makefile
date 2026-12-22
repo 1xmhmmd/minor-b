@@ -11,9 +11,9 @@ build/%.o: src/%.cpp $(wildcard src/*.h)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 test: minorb
-	./tests/run_tests.sh
+	sh ./tests/run_tests.sh
 
 clean:
-	rm -rf build minorb
+	rm -rf build minorb minorb.exe
 
 .PHONY: test clean

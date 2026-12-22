@@ -1,0 +1,12 @@
+scope global
+  function sum : sum(a: integer, b: integer) -> integer  (declared 1:1) defined used  refs: 10:18
+  function main : main() -> integer  (declared 5:1) defined unused
+  scope function 'sum' [1:1 - 3:1]
+    parameter a : integer  (declared 1:24) initialized used  refs: 2:12
+    parameter b : integer  (declared 1:36) initialized used  refs: 2:16
+  scope function 'main' [5:1 - 15:1]
+    variable values : array [3] integer  (declared 6:5) initialized used  refs: 9:21 9:33 10:22 10:33
+    variable minValue : integer  (declared 7:5) initialized used  refs: 8:11
+    variable flag : boolean  (declared 9:5) initialized used  refs: 11:9
+    variable n : integer  (declared 10:5) initialized used  refs: 11:17 12:9 14:12
+    scope block [11:24 - 13:5]

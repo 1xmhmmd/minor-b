@@ -9,6 +9,7 @@ v: void;
 = 5;
 }
 k: integer = 1;
+unsized: array [] integer;
 5 = x;
 main: function integer () = {
     1 = 2;

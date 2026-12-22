@@ -49,7 +49,7 @@ class Parser {
   NodePtr parseFunctionRest(size_t nameTok, const std::string& name, SrcLoc loc);
   NodePtr parseVarRest(size_t nameTok, const std::string& name, SrcLoc loc);
   std::unique_ptr<Param> parseParam();
-  std::unique_ptr<TypeSpec> parseTypeSpec(bool allowVoid);
+  std::unique_ptr<TypeSpec> parseTypeSpec(bool allowVoid, bool allowUnsizedArray = false);
   NodePtr parseInitializer();
   std::unique_ptr<BlockStmt> parseBlock();
   NodePtr parseStatement();

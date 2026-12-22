@@ -1,0 +1,61 @@
+Program(loc=1:1)
+  decls[0]: FuncDecl(name='sum', loc=1:1)
+    returns: TypeSpec(name=integer, loc=1:15)
+    params[0]: Param(name='a', loc=1:24)
+      type: TypeSpec(name=integer, loc=1:27)
+    params[1]: Param(name='b', loc=1:36)
+      type: TypeSpec(name=integer, loc=1:39)
+    body: BlockStmt(loc=1:50)
+      stmts[0]: ReturnStmt(loc=2:5)
+        value: BinaryExpr(op='+', loc=2:12) : integer
+          left: Identifier(name='a', loc=2:12) : integer
+          right: Identifier(name='b', loc=2:16) : integer
+  decls[1]: FuncDecl(name='main', loc=5:1)
+    returns: TypeSpec(name=integer, loc=5:16)
+    body: BlockStmt(loc=5:29)
+      stmts[0]: VarDecl(name='values', loc=6:5)
+        type: TypeSpec(name=array, loc=6:13)
+          size: IntLiteral(value=3, loc=6:20) : integer
+          elem: TypeSpec(name=integer, loc=6:23)
+        init: ArrayInit(loc=6:33) : array [3] integer
+          elems[0]: IntLiteral(value=1, loc=6:34) : integer
+          elems[1]: IntLiteral(value=2, loc=6:37) : integer
+          elems[2]: IntLiteral(value=3, loc=6:40) : integer
+      stmts[1]: VarDecl(name='minValue', loc=7:5)
+        type: TypeSpec(name=integer, loc=7:15)
+        init: UnaryExpr(op='-', loc=7:25) : integer
+          operand: IntLiteral(value=9223372036854775808, loc=7:26) : integer
+      stmts[2]: PrintStmt(loc=8:5)
+        args[0]: Identifier(name='minValue', loc=8:11) : integer
+      stmts[3]: VarDecl(name='flag', loc=9:5)
+        type: TypeSpec(name=boolean, loc=9:11)
+        init: BinaryExpr(op='||', loc=9:21) : boolean
+          left: BinaryExpr(op='<', loc=9:21) : boolean
+            left: IndexExpr(loc=9:21) : integer
+              base: Identifier(name='values', loc=9:21) : array [3] integer
+              index: IntLiteral(value=0, loc=9:28) : integer
+            right: IndexExpr(loc=9:33) : integer
+              base: Identifier(name='values', loc=9:33) : array [3] integer
+              index: IntLiteral(value=1, loc=9:40) : integer
+          right: BoolLiteral(value=false, loc=9:46) : boolean
+      stmts[4]: VarDecl(name='n', loc=10:5)
+        type: TypeSpec(name=integer, loc=10:8)
+        init: CallExpr(callee='sum', loc=10:18) : integer
+          args[0]: IndexExpr(loc=10:22) : integer
+            base: Identifier(name='values', loc=10:22) : array [3] integer
+            index: IntLiteral(value=0, loc=10:29) : integer
+          args[1]: IndexExpr(loc=10:33) : integer
+            base: Identifier(name='values', loc=10:33) : array [3] integer
+            index: IntLiteral(value=2, loc=10:40) : integer
+      stmts[5]: IfStmt(loc=11:5)
+        cond: BinaryExpr(op='&&', loc=11:9) : boolean
+          left: Identifier(name='flag', loc=11:9) : boolean
+          right: BinaryExpr(op='>', loc=11:17) : boolean
+            left: Identifier(name='n', loc=11:17) : integer
+            right: IntLiteral(value=0, loc=11:21) : integer
+        then: BlockStmt(loc=11:24)
+          stmts[0]: ExprStmt(loc=12:9)
+            expr: PostfixExpr(op='++', loc=12:9) : integer
+              operand: Identifier(name='n', loc=12:9) : integer
+      stmts[6]: ReturnStmt(loc=14:5)
+        value: Identifier(name='n', loc=14:12) : integer
