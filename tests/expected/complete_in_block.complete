@@ -1,0 +1,4 @@
+inner	variable	integer
+n	parameter	integer
+outer	variable	integer
+demo	function	function integer (integer)

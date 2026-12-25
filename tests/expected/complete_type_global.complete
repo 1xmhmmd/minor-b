@@ -1,0 +1,6 @@
+integer	type
+boolean	type
+char	type
+string	type
+array	type
+function	type

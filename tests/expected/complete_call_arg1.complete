@@ -1,0 +1,6 @@
+count	variable	integer
+mix	function	function integer (string, integer, boolean)
+main	function	function integer ()
+name	variable	string
+flag	variable	boolean
+isready	function	function boolean ()

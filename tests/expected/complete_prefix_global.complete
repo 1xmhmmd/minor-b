@@ -1,0 +1,2 @@
+counter	variable	integer
+count_all	function	function integer ()

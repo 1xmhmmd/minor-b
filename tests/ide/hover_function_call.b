@@ -1,0 +1,5 @@
+/* @hover 4:16 */
+factorial: function integer (n: integer) = {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}

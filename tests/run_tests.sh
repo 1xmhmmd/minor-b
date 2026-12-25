@@ -46,6 +46,18 @@ for f in tests/semantic/*.b; do
   $BIN --symbols "$f" > "$tmp" 2>/dev/null; check "$b.symbols" "$tmp" "tests/expected/$b.symbols"
   $BIN --ast "$f" > "$tmp" 2>/dev/null; check "$b.ast" "$tmp" "tests/expected/$b.ast"
 done
+# phase 2, part 4: IntelliSense. The FIRST LINE of every tests/ide/*.b names the mode and the
+# cursor, e.g.  /* @complete 7:9 */  or  /* @hover 7:9 */  (LINE:COL of the whole file).
+# Both modes must exit with 0 even for unfinished programs.
+for f in tests/ide/*.b; do
+  b=$(basename "$f" .b)
+  spec=$(head -n 1 "$f" | sed -n 's#.*@\([a-z]*\) \([0-9]*:[0-9]*\).*#\1 \2#p')
+  if [ -z "$spec" ]; then echo "FAIL: $b has no '@complete L:C' / '@hover L:C' first line"; fail=$((fail+1)); continue; fi
+  mode=${spec%% *}; pos=${spec#* }
+  $BIN "--$mode" "$f" "$pos" > "$tmp" 2>/dev/null; rc=$?
+  check_exit "$b.$mode-exit" "$rc" 0
+  check "$b.$mode" "$tmp" "tests/expected/$b.$mode"
+done
 rm -f "$tmp"
 [ "$UPDATE" = 1 ] && { echo "golden files updated"; exit 0; }
 [ $fail -eq 0 ] && echo "all $n checks passed" || { echo "$fail failure(s)"; exit 1; }

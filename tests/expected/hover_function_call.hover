@@ -1,0 +1,5 @@
+name: factorial
+kind: function
+type: function integer (integer)
+declared at: 2:1
+signature: factorial(n: integer) -> integer

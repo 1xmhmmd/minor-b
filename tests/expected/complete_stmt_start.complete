@@ -1,0 +1,5 @@
+a	parameter	integer
+b	parameter	integer
+total	variable	integer
+g	variable	integer
+calc	function	function integer (integer, integer)
