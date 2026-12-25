@@ -76,7 +76,7 @@ For example, the expression `-5` is tokenized into two separate tokens:
 
 This also avoids ambiguity when distinguishing a negative number from the subtraction operator.
 
-The implementation checks the 64-bit integer range. To support the minimum negative value, the positive magnitude corresponding to `2^63` is also considered during numeric processing, allowing `-2^63` to be represented.
+The lexer rejects magnitudes greater than `2^63`. The boundary magnitude `2^63` is provisionally tokenized so the parser/type checker can accept it only as the direct operand of unary minus (`-2^63`); a positive `2^63` is rejected because it is outside the signed 64-bit range.
 
 ## 4. Finite State Machine (DFA)
 
@@ -204,7 +204,7 @@ The Lexer is implemented manually and uses the longest-match rule together with 
 
 این تصمیم از ایجاد ابهام در تشخیص عملگر تفریق نیز جلوگیری می‌کند.
 
-محدوده اعداد صحیح ۶۴ بیتی بررسی می‌شود. برای پشتیبانی از مقدار منفی حداقل، مقدار مثبت متناظر با `2^63` نیز در مرحله پردازش عددی در نظر گرفته می‌شود تا مقدار `-2^63` قابل بیان باشد.
+Lexer مقدارهای بزرگ‌تر از `2^63` را رد می‌کند. مقدار مرزی `2^63` موقتاً به‌صورت توکن پذیرفته می‌شود تا Parser و Type Checker فقط آن را در حالت عملوند مستقیم منفی یکانی (`-2^63`) مجاز بدانند؛ مقدار مثبت `2^63` خارج از محدوده عدد صحیح علامت‌دار ۶۴ بیتی است و رد می‌شود.
 
 ## ۴. ماشین حالت متناهی (DFA)
 

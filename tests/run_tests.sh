@@ -9,6 +9,13 @@ check() {  # check <name> <actual-file> <expected-file>
   if [ "$UPDATE" = 1 ]; then cp "$2" "$3"; return; fi
   if cmp -s "$2" "$3"; then :; else echo "FAIL: $1"; diff "$3" "$2" | head -10; fail=$((fail+1)); fi
 }
+check_exit() {  # check_exit <name> <actual-code> <expected-code>
+  n=$((n+1))
+  if [ "$UPDATE" = 1 ] || [ "$2" -eq "$3" ]; then :; else
+    echo "FAIL: $1 (expected exit $3, got $2)"
+    fail=$((fail+1))
+  fi
+}
 [ "$1" = "--update" ] && UPDATE=1
 tmp=$(mktemp)
 for f in tests/valid/*.b; do
@@ -23,7 +30,7 @@ done
 for f in tests/invalid/*.b; do
   b=$(basename "$f" .b)
   $BIN --check "$f" > "$tmp"; rc=$?
-  [ "$UPDATE" != 1 ] && [ $rc -ne 1 ] && { echo "FAIL: $b should exit with 1 (got $rc)"; fail=$((fail+1)); }
+  check_exit "$b.check-exit" "$rc" 1
   check "$b.diag" "$tmp" "tests/expected/$b.diag"
   $BIN --ast "$f" > "$tmp" 2>/dev/null;   check "$b.ast" "$tmp" "tests/expected/$b.ast"
   $BIN --ansi "$f" > "$tmp" 2>/dev/null;  check "$b.ansi" "$tmp" "tests/expected/$b.ansi"
@@ -31,8 +38,13 @@ done
 # phase 2: semantic analysis - diagnostics and symbol table of every program
 for f in tests/semantic/*.b; do
   b=$(basename "$f" .b)
-  $BIN --check "$f" > "$tmp";   check "$b.diag"    "$tmp" "tests/expected/$b.diag"
+  $BIN --check "$f" > "$tmp"; rc=$?
+  check "$b.diag" "$tmp" "tests/expected/$b.diag"
+  expected_rc=0
+  grep -q ': error \[' "tests/expected/$b.diag" && expected_rc=1
+  check_exit "$b.check-exit" "$rc" "$expected_rc"
   $BIN --symbols "$f" > "$tmp" 2>/dev/null; check "$b.symbols" "$tmp" "tests/expected/$b.symbols"
+  $BIN --ast "$f" > "$tmp" 2>/dev/null; check "$b.ast" "$tmp" "tests/expected/$b.ast"
 done
 rm -f "$tmp"
 [ "$UPDATE" = 1 ] && { echo "golden files updated"; exit 0; }

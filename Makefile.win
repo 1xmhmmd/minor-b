@@ -1,0 +1,21 @@
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -O2
+
+SRC = $(wildcard src/*.cpp)
+OBJ = $(patsubst src/%.cpp,build/%.o,$(SRC))
+
+minorb.exe: $(OBJ)
+	$(CXX) $(CXXFLAGS) -o $@ $(OBJ)
+
+build/%.o: src/%.cpp $(wildcard src/*.h)
+	if not exist build mkdir build
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+test: minorb.exe
+	powershell -NoProfile -ExecutionPolicy Bypass -File tests/run_tests.ps1
+
+clean:
+	if exist build rmdir /s /q build
+	if exist minorb.exe del /q minorb.exe
+
+.PHONY: test clean

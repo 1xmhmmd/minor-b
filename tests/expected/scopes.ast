@@ -1,0 +1,85 @@
+Program(loc=2:1)
+  decls[0]: VarDecl(name='count', loc=2:1)
+    type: TypeSpec(name=integer, loc=2:8)
+    init: IntLiteral(value=10, loc=2:18) : integer
+  decls[1]: VarDecl(name='limit', loc=3:1)
+    type: TypeSpec(name=integer, loc=3:8)
+    init: IntLiteral(value=5, loc=3:18) : integer
+  decls[2]: FuncPrototype(name='even', loc=5:1)
+    returns: TypeSpec(name=boolean, loc=5:16)
+    params[0]: Param(name='n', loc=5:26)
+      type: TypeSpec(name=integer, loc=5:29)
+  decls[3]: FuncDecl(name='odd', loc=7:1)
+    returns: TypeSpec(name=boolean, loc=7:15)
+    params[0]: Param(name='n', loc=7:25)
+      type: TypeSpec(name=integer, loc=7:28)
+    body: BlockStmt(loc=7:40)
+      stmts[0]: IfStmt(loc=8:5)
+        cond: BinaryExpr(op='==', loc=8:9) : boolean
+          left: Identifier(name='n', loc=8:9) : integer
+          right: IntLiteral(value=0, loc=8:14) : integer
+        then: ReturnStmt(loc=8:17)
+          value: BoolLiteral(value=false, loc=8:24) : boolean
+      stmts[1]: ReturnStmt(loc=9:5)
+        value: CallExpr(callee='even', loc=9:12) : boolean
+          args[0]: BinaryExpr(op='-', loc=9:17) : integer
+            left: Identifier(name='n', loc=9:17) : integer
+            right: IntLiteral(value=1, loc=9:21) : integer
+  decls[4]: FuncDecl(name='even', loc=12:1)
+    returns: TypeSpec(name=boolean, loc=12:16)
+    params[0]: Param(name='n', loc=12:26)
+      type: TypeSpec(name=integer, loc=12:29)
+    body: BlockStmt(loc=12:41)
+      stmts[0]: IfStmt(loc=13:5)
+        cond: BinaryExpr(op='==', loc=13:9) : boolean
+          left: Identifier(name='n', loc=13:9) : integer
+          right: IntLiteral(value=0, loc=13:14) : integer
+        then: ReturnStmt(loc=13:17)
+          value: BoolLiteral(value=true, loc=13:24) : boolean
+      stmts[1]: ReturnStmt(loc=14:5)
+        value: CallExpr(callee='odd', loc=14:12) : boolean
+          args[0]: BinaryExpr(op='-', loc=14:16) : integer
+            left: Identifier(name='n', loc=14:16) : integer
+            right: IntLiteral(value=1, loc=14:20) : integer
+  decls[5]: FuncDecl(name='main', loc=17:1)
+    returns: TypeSpec(name=integer, loc=17:16)
+    body: BlockStmt(loc=17:29)
+      stmts[0]: VarDecl(name='total', loc=18:5)
+        type: TypeSpec(name=integer, loc=18:12)
+        init: IntLiteral(value=0, loc=18:22) : integer
+      stmts[1]: VarDecl(name='i', loc=19:5)
+        type: TypeSpec(name=integer, loc=19:8)
+      stmts[2]: ForStmt(loc=20:5)
+        init: AssignExpr(loc=20:10) : integer
+          target: Identifier(name='i', loc=20:10) : integer
+          value: IntLiteral(value=0, loc=20:14) : integer
+        cond: BinaryExpr(op='<', loc=20:17) : boolean
+          left: Identifier(name='i', loc=20:17) : integer
+          right: Identifier(name='limit', loc=20:21) : integer
+        step: PostfixExpr(op='++', loc=20:28) : integer
+          operand: Identifier(name='i', loc=20:28) : integer
+        body: BlockStmt(loc=20:33)
+          stmts[0]: VarDecl(name='count', loc=21:9)
+            type: TypeSpec(name=integer, loc=21:16)
+            init: BinaryExpr(op='*', loc=21:26) : integer
+              left: Identifier(name='i', loc=21:26) : integer
+              right: IntLiteral(value=2, loc=21:30) : integer
+          stmts[1]: ExprStmt(loc=22:9)
+            expr: AssignExpr(loc=22:9) : integer
+              target: Identifier(name='total', loc=22:9) : integer
+              value: BinaryExpr(op='+', loc=22:17) : integer
+                left: Identifier(name='total', loc=22:17) : integer
+                right: Identifier(name='count', loc=22:25) : integer
+          stmts[2]: BlockStmt(loc=23:9)
+            stmts[0]: VarDecl(name='total', loc=24:13)
+              type: TypeSpec(name=integer, loc=24:20)
+              init: IntLiteral(value=1, loc=24:30) : integer
+            stmts[1]: PrintStmt(loc=25:13)
+              args[0]: Identifier(name='total', loc=25:19) : integer
+      stmts[3]: PrintStmt(loc=28:5)
+        args[0]: Identifier(name='total', loc=28:11) : integer
+        args[1]: Identifier(name='count', loc=28:18) : integer
+        args[2]: CallExpr(callee='odd', loc=28:25) : boolean
+          args[0]: IntLiteral(value=7, loc=28:29) : integer
+      stmts[4]: ReturnStmt(loc=29:5)
+        value: IntLiteral(value=0, loc=29:12) : integer

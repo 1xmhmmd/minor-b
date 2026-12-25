@@ -167,7 +167,7 @@ std::unique_ptr<Param> Parser::parseParam() {
   prm->nameTok = curIdx();
   advance();
   expectDelim(":", "after parameter '" + prm->name + "'");
-  prm->paramType = parseTypeSpec(false);
+  prm->paramType = parseTypeSpec(false, true);
   return prm;
 }
 
@@ -184,7 +184,7 @@ NodePtr Parser::parseVarRest(size_t nameTok, const std::string& name, SrcLoc loc
 
 // type_spec ::= 'integer' | 'boolean' | 'char' | 'string' | 'array' '[' [expr] ']' type_spec
 // ret_type  ::= type_spec | 'void'
-std::unique_ptr<TypeSpec> Parser::parseTypeSpec(bool allowVoid) {
+std::unique_ptr<TypeSpec> Parser::parseTypeSpec(bool allowVoid, bool allowUnsizedArray) {
   auto t = std::make_unique<TypeSpec>(cur().loc);
   t->tok = curIdx();
   if (cur().type == TokType::Keyword &&
@@ -200,7 +200,11 @@ std::unique_ptr<TypeSpec> Parser::parseTypeSpec(bool allowVoid) {
     t->name = "array";
     advance();
     expectDelim("[", "after 'array'");
-    if (!isDelim("]")) t->size = parseExpr();
+    if (!isDelim("]")) {
+      t->size = parseExpr();
+    } else if (!allowUnsizedArray) {
+      fail("'array []' is only allowed in parameter types");
+    }
     expectDelimSoft("]", "after the array size");
     t->elem = parseTypeSpec(false);
   } else {

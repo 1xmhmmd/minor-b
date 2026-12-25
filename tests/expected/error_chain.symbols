@@ -1,0 +1,4 @@
+scope global
+  function main : main() -> integer  (declared 1:1) defined unused
+  scope function 'main' [1:1 - 4:1]
+    variable result : integer  (declared 2:5) initialized used  refs: 3:12
