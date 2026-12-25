@@ -1,0 +1,1 @@
+tests/samples/invalid_10_missing_function_parenthesis.b:1:22: error [syntax]: expected '(' after the return type, got ';'

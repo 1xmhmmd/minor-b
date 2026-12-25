@@ -1,0 +1,1 @@
+tests/samples/invalid_03_missing_type.b:1:4: error [syntax]: expected a type name, got '='

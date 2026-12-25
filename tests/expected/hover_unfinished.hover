@@ -1,0 +1,4 @@
+name: result
+kind: variable
+type: integer
+declared at: 3:5

@@ -1,0 +1,3 @@
+x	variable	string
+y	variable	integer
+show	function	function void ()

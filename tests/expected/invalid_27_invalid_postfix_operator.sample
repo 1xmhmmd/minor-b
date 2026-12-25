@@ -1,0 +1,1 @@
+tests/samples/invalid_27_invalid_postfix_operator.b:3:5: error [semantic]: operator '++' requires an integer variable or array element

@@ -1,0 +1,1 @@
+tests/samples/invalid_16_missing_for_semicolon.b:3:16: error [syntax]: expected ';' in the for header, got 'i'

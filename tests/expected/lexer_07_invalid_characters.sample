@@ -1,0 +1,6 @@
+tests/samples/lexer_07_invalid_characters.b:2:5: info [semantic]: variable 'x' is declared but never read
+tests/samples/lexer_07_invalid_characters.b:3:5: error [lexical]: unexpected character '@'
+tests/samples/lexer_07_invalid_characters.b:3:7: error [lexical]: unexpected character '#'
+tests/samples/lexer_07_invalid_characters.b:3:9: error [lexical]: unexpected character '$'
+tests/samples/lexer_07_invalid_characters.b:3:11: error [lexical]: unexpected character '`'
+tests/samples/lexer_07_invalid_characters.b:3:13: error [lexical]: unexpected character '~'

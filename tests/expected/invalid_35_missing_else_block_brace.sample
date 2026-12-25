@@ -1,0 +1,2 @@
+tests/samples/invalid_35_missing_else_block_brace.b:7:5: error [syntax]: expected a declaration of the form 'name : type', got 'return'
+tests/samples/invalid_35_missing_else_block_brace.b:8:1: error [syntax]: expected a declaration of the form 'name : type', got '}'

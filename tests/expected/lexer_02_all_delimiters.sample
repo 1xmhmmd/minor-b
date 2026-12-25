@@ -1,0 +1,2 @@
+tests/samples/lexer_02_all_delimiters.b:2:5: info [semantic]: variable 'a' is declared but never read
+tests/samples/lexer_02_all_delimiters.b:3:5: info [semantic]: variable 'b' is declared but never read

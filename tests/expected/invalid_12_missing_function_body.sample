@@ -1,0 +1,1 @@
+tests/samples/invalid_12_missing_function_body.b:2:1: error [syntax]: expected '{' to start a block, got end of file

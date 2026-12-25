@@ -1,0 +1,1 @@
+tests/samples/test_21_assignment_expressions.b:3:5: info [semantic]: variable 'b' is declared but never read

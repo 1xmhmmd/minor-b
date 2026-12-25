@@ -1,0 +1,1 @@
+tests/samples/invalid_33_missing_function_name.b:1:1: error [syntax]: expected a declaration of the form 'name : type', got ':'

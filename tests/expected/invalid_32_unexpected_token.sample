@@ -1,0 +1,3 @@
+tests/samples/invalid_32_unexpected_token.b:2:5: info [semantic]: variable 'x' is declared but never read
+tests/samples/invalid_32_unexpected_token.b:4:5: error [syntax]: expected a declaration of the form 'name : type', got 'return'
+tests/samples/invalid_32_unexpected_token.b:5:1: error [syntax]: expected a declaration of the form 'name : type', got '}'

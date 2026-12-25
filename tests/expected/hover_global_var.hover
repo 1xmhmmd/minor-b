@@ -1,0 +1,4 @@
+name: limit
+kind: variable
+type: integer
+declared at: 2:1

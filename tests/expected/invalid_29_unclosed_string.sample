@@ -1,0 +1,2 @@
+tests/samples/invalid_29_unclosed_string.b:2:5: info [semantic]: variable 'text' is declared but never read
+tests/samples/invalid_29_unclosed_string.b:2:20: error [lexical]: unterminated string literal

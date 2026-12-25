@@ -1,0 +1,4 @@
+count	variable	integer
+mix	function	function integer (string, integer)
+main	function	function integer ()
+name	variable	string

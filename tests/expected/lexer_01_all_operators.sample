@@ -1,0 +1,9 @@
+tests/samples/lexer_01_all_operators.b:3:5: info [semantic]: variable 'b' is declared but never read
+tests/samples/lexer_01_all_operators.b:4:5: info [semantic]: variable 'c' is declared but never read
+tests/samples/lexer_01_all_operators.b:5:5: info [semantic]: variable 'd' is declared but never read
+tests/samples/lexer_01_all_operators.b:6:5: info [semantic]: variable 'e' is declared but never read
+tests/samples/lexer_01_all_operators.b:7:5: info [semantic]: variable 'f' is declared but never read
+tests/samples/lexer_01_all_operators.b:8:5: info [semantic]: variable 'g' is declared but never read
+tests/samples/lexer_01_all_operators.b:9:5: info [semantic]: variable 'h' is declared but never read
+tests/samples/lexer_01_all_operators.b:10:5: info [semantic]: variable 'i' is declared but never read
+tests/samples/lexer_01_all_operators.b:11:5: info [semantic]: variable 'j' is declared but never read

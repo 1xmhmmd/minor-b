@@ -1,0 +1,2 @@
+tests/samples/test_13_nested_blocks.b:4:9: info [semantic]: variable 'y' is declared but never read
+tests/samples/test_13_nested_blocks.b:6:13: info [semantic]: variable 'z' is declared but never read

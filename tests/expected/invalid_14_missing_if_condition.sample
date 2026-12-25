@@ -1,0 +1,1 @@
+tests/samples/invalid_14_missing_if_condition.b:2:8: error [syntax]: expected '(' after 'if', got '{'

@@ -1,0 +1,2 @@
+tests/samples/invalid_01_missing_semicolon.b:1:1: info [semantic]: variable 'x' is declared but never read
+tests/samples/invalid_01_missing_semicolon.b:2:1: error [syntax]: expected ';' after declaration of 'x', got end of file

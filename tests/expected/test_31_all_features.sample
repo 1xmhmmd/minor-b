@@ -1,0 +1,2 @@
+tests/samples/test_31_all_features.b:1:1: info [semantic]: variable 'globalNumber' is declared but never read
+tests/samples/test_31_all_features.b:3:1: info [semantic]: variable 'globalText' is declared but never read
