@@ -1,0 +1,2 @@
+tests/samples/invalid_17_missing_for_parenthesis.b:3:9: error [syntax]: expected '(' after 'for', got 'i'
+tests/samples/invalid_17_missing_for_parenthesis.b:3:27: error [syntax]: expected ';' after the expression, got ')'

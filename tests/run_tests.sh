@@ -58,6 +58,14 @@ for f in tests/ide/*.b; do
   check_exit "$b.$mode-exit" "$rc" 0
   check "$b.$mode" "$tmp" "tests/expected/$b.$mode"
 done
+# the 74 sample programs: no crash (exit 0 or 1) and the same diagnostics every time
+for f in tests/samples/*.b; do
+  b=$(basename "$f" .b)
+  $BIN --check "$f" > "$tmp"; rc=$?
+  n=$((n+1))
+  [ $rc -gt 1 ] && { echo "FAIL: $b crashed (exit $rc)"; fail=$((fail+1)); }
+  check "$b.sample" "$tmp" "tests/expected/$b.sample"
+done
 rm -f "$tmp"
 [ "$UPDATE" = 1 ] && { echo "golden files updated"; exit 0; }
 [ $fail -eq 0 ] && echo "all $n checks passed" || { echo "$fail failure(s)"; exit 1; }

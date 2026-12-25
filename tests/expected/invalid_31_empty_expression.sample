@@ -1,0 +1,1 @@
+tests/samples/invalid_31_empty_expression.b:2:18: error [syntax]: expected an expression, got ';'

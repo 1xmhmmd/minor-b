@@ -1,0 +1,2 @@
+tests/samples/invalid_22_missing_expression_parenthesis.b:2:5: info [semantic]: variable 'x' is declared but never read
+tests/samples/invalid_22_missing_expression_parenthesis.b:2:25: error [syntax]: expected ')' to close the parenthesised expression, got ';'

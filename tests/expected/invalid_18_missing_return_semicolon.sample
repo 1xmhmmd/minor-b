@@ -1,0 +1,1 @@
+tests/samples/invalid_18_missing_return_semicolon.b:3:1: error [syntax]: expected ';' after 'return', got '}'

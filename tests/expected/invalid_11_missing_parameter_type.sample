@@ -1,0 +1,3 @@
+tests/samples/invalid_11_missing_parameter_type.b:1:25: error [syntax]: expected a type name, got ','
+tests/samples/invalid_11_missing_parameter_type.b:1:27: info [semantic]: variable 'b' is declared but never read
+tests/samples/invalid_11_missing_parameter_type.b:1:37: error [syntax]: expected ';' after declaration of 'b', got ')'

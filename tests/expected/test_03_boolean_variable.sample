@@ -1,0 +1,2 @@
+tests/samples/test_03_boolean_variable.b:1:1: info [semantic]: variable 'a' is declared but never read
+tests/samples/test_03_boolean_variable.b:2:1: info [semantic]: variable 'b' is declared but never read

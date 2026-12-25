@@ -1,0 +1,2 @@
+tests/samples/invalid_28_invalid_character.b:2:5: info [semantic]: variable 'x' is declared but never read
+tests/samples/invalid_28_invalid_character.b:2:21: error [lexical]: unexpected character '@'

@@ -1,0 +1,2 @@
+tests/samples/invalid_23_chained_relational.b:2:5: info [semantic]: variable 'x' is declared but never read
+tests/samples/invalid_23_chained_relational.b:2:18: error [semantic]: operator '<' requires integer operands, got 'boolean' and 'integer'

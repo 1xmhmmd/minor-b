@@ -1,0 +1,2 @@
+tests/samples/invalid_24_missing_assignment_value.b:2:5: info [semantic]: variable 'x' is declared but never read
+tests/samples/invalid_24_missing_assignment_value.b:3:9: error [syntax]: expected an expression, got ';'

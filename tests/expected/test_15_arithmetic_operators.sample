@@ -1,0 +1,5 @@
+tests/samples/test_15_arithmetic_operators.b:3:5: info [semantic]: variable 'b' is declared but never read
+tests/samples/test_15_arithmetic_operators.b:4:5: info [semantic]: variable 'c' is declared but never read
+tests/samples/test_15_arithmetic_operators.b:5:5: info [semantic]: variable 'd' is declared but never read
+tests/samples/test_15_arithmetic_operators.b:6:5: info [semantic]: variable 'e' is declared but never read
+tests/samples/test_15_arithmetic_operators.b:7:5: info [semantic]: variable 'f' is declared but never read

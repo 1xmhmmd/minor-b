@@ -1,0 +1,1 @@
+tests/samples/invalid_25_missing_function_call_argument.b:2:26: error [syntax]: expected an expression, got ')'

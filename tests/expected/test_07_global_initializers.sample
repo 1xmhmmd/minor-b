@@ -1,0 +1,5 @@
+tests/samples/test_07_global_initializers.b:1:1: info [semantic]: variable 'a' is declared but never read
+tests/samples/test_07_global_initializers.b:2:1: info [semantic]: variable 'b' is declared but never read
+tests/samples/test_07_global_initializers.b:3:1: info [semantic]: variable 'c' is declared but never read
+tests/samples/test_07_global_initializers.b:4:1: info [semantic]: variable 'd' is declared but never read
+tests/samples/test_07_global_initializers.b:5:1: info [semantic]: variable 'e' is declared but never read

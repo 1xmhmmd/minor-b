@@ -1,0 +1,2 @@
+tests/samples/invalid_08_missing_array_bracket.b:1:1: info [semantic]: variable 'numbers' is declared but never read
+tests/samples/invalid_08_missing_array_bracket.b:1:18: error [syntax]: expected ']' after the array size, got 'integer'

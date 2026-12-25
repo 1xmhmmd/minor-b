@@ -1,0 +1,4 @@
+tests/samples/lexer_04_identifiers.b:2:5: info [semantic]: variable 'variable' is declared but never read
+tests/samples/lexer_04_identifiers.b:3:5: info [semantic]: variable 'variable123' is declared but never read
+tests/samples/lexer_04_identifiers.b:4:5: info [semantic]: variable '_variable' is declared but never read
+tests/samples/lexer_04_identifiers.b:5:5: info [semantic]: variable 'Variable' is declared but never read

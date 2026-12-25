@@ -1,0 +1,3 @@
+tests/samples/test_06_array_variable.b:1:1: info [semantic]: variable 'numbers' is declared but never read
+tests/samples/test_06_array_variable.b:2:1: info [semantic]: variable 'flags' is declared but never read
+tests/samples/test_06_array_variable.b:3:1: info [semantic]: variable 'letters' is declared but never read

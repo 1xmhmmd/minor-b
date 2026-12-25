@@ -1,0 +1,1 @@
+tests/samples/invalid_13_missing_block_brace.b:4:1: error [syntax]: expected '}' to close the block, got end of file

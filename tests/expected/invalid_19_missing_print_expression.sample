@@ -1,0 +1,1 @@
+tests/samples/invalid_19_missing_print_expression.b:2:10: error [syntax]: expected an expression, got ';'

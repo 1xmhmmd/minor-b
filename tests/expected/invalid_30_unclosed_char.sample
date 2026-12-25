@@ -1,0 +1,2 @@
+tests/samples/invalid_30_unclosed_char.b:2:5: info [semantic]: variable 'letter' is declared but never read
+tests/samples/invalid_30_unclosed_char.b:2:20: error [lexical]: unterminated character literal

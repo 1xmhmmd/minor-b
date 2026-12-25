@@ -1,0 +1,1 @@
+tests/samples/invalid_06_missing_array_size.b:1:16: error [syntax]: 'array []' is only allowed in parameter types

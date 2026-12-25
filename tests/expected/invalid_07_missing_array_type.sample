@@ -1,0 +1,1 @@
+tests/samples/invalid_07_missing_array_type.b:1:18: error [syntax]: expected a type name, got ';'

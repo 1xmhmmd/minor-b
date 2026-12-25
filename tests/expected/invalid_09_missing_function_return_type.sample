@@ -1,0 +1,1 @@
+tests/samples/invalid_09_missing_function_return_type.b:1:15: error [syntax]: expected a type name, got '('

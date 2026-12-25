@@ -1,0 +1,3 @@
+tests/samples/test_02_integer_variable.b:1:1: info [semantic]: variable 'x' is declared but never read
+tests/samples/test_02_integer_variable.b:2:1: info [semantic]: variable 'y' is declared but never read
+tests/samples/test_02_integer_variable.b:3:1: info [semantic]: variable 'z' is declared but never read
